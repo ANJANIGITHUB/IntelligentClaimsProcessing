@@ -169,5 +169,17 @@ If information is insufficient, request manual review.
 - Validate Pinecone readiness and fail clearly after the configured polling timeout (`90` attempts × `2` seconds is roughly three minutes, plus API time).
 - Keep a human-in-the-loop for consequential claim decisions; recommendations are not final adjudications.
 
-## Current implementation status
-The architecture, configuration, hierarchy builder, SQLite schema, Pinecone readiness polling, PostgreSQL claim examples, and ADK tool integration have been discussed. **This README does not certify that every suggested file or feature exists or has passed testing.** Update the structure and commands against the checked-in repository before treating it as a deployment runbook.
+## Current Implementation Status
+
+The solution has been designed around an end-to-end SOP-grounded claims evaluation workflow. The documented components include:
+
+- SOP ingestion from PDF/DOCX and document metadata extraction.
+- Document → section → subsection hierarchy construction with page references.
+- SQLite tables for documents, parent sections, subsections, and chunk relationships.
+- Token-aware and semantic chunking, OpenAI embeddings, and Pinecone vector indexing.
+- Pinecone index readiness polling and version-aware SOP retrieval.
+- PostgreSQL-backed claim details and synthetic test cases.
+- Google ADK agent orchestration with claim retrieval and recommendation tools.
+- **Local functional testing through `adk web`**, including tool traces, SOP evidence validation, approval/document-request/manual-review paths, and negative cases.
+
+**Validation status:** The above describes the intended implementation and test procedure based on the project discussions. Actual end-to-end test execution and pass/fail results have not been independently verified here. Before deployment, reconcile this README with the repository's exact filenames, entrypoints, environment settings, and observed test results. ADK Web should be used for development/testing only.

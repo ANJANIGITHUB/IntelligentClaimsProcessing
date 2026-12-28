@@ -1,0 +1,15 @@
+langchain-core
+langchain-community
+langchain-experimental
+langchain-text-splitters
+langchain-openai
+langchain-pinecone
+pinecone
+pypdf
+docx2txt
+python-dotenv
+tiktoken
+rank-bm25 
+sentence-transformers 
+pydantic
+psycopg2

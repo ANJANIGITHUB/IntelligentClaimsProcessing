@@ -33,18 +33,16 @@ IntelligentClaimsProcessing/
 ├── scripts/
 │   ├── __init__.py
 │   ├── .env                         # Local secrets; never commit
-│   ├── ingest_sops.py               # SOP extraction, hierarchy, chunking, indexing
-│   ├── generate_claims.py           # Optional synthetic claim generator
-│   └── claim_recommendation.py      # Recommendation tool logic
+│   ├── sopprocessor.py              # SOP extraction, hierarchy, chunking, indexing
+│   ├── retrieval_generation.py      # Retrieve the Chunks and Generate the recommendation
+│   └── claims_database_tool.py      # Retrieve claim details from PostgreSQL
 ├── claims_agent/
 │   ├── __init__.py
 │   ├── agent.py                      # Google ADK root agent and tool registration
-│   └── tools.py                      # PostgreSQL claim lookup / SOP retrieval adapters
 ├── data/
-│   ├── sops/                        # Versioned source SOP PDF/DOCX files
-│   └── sop_metadata.db              # SQLite DB created during ingestion
-└── sql/
-    └── claims_schema.sql            # PostgreSQL schema and sample inserts
+│   ├── sops/                         # Versioned source SOP PDF/DOCX files
+│   
+└── sop_metadata.db                   # SQLite DB created during ingestion
 ```
 
 > **Note:** The tree above is a suggested organization based on the components discussed, not a verified inventory of the repository. Align filenames and imports with your actual code. In particular, your ADK entrypoint may be named `agents.py` instead of `agent.py`, and your `.env` was previously placed in `scripts/`.

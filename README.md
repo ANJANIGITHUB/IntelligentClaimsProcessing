@@ -43,6 +43,9 @@ IntelligentClaimsProcessing/
 │   ├── sops/                         # Versioned source SOP PDF/DOCX files
 │   
 └── sop_metadata.db                   # SQLite DB created during ingestion
+└── api                               # FastAPI Implemention
+ ├── __init__.py
+ ├── main.py                          # FastAPI to call the multi agent system
 ```
 
 > **Note:** The tree above is a suggested organization based on the components discussed, not a verified inventory of the repository. Align filenames and imports with your actual code. In particular, your ADK entrypoint may be named `agents.py` instead of `agent.py`, and your `.env` was previously placed in `scripts/`.
